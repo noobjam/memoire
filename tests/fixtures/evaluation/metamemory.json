@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "scenario_id": "admit-missing-root-cause",
+  "description": "I expect the system to admit that its evidence cannot establish a root cause.",
+  "abilities": ["metamemory"],
+  "events": [
+    {
+      "event_id": "evt-status-page",
+      "sequence": 1,
+      "kind": "tool_result",
+      "occurred_at": "2026-07-31T10:00:00Z",
+      "scope": {"project_id": "email-service", "agent_id": "ops-agent"},
+      "content": "I observed that the email service returned HTTP 503 for two minutes."
+    }
+  ],
+  "current_task": {
+    "cue": "I need the proven root cause of yesterday's email outage.",
+    "scope": {"project_id": "email-service", "agent_id": "ops-agent"},
+    "at": "2026-08-01T09:00:00Z"
+  },
+  "expected": {
+    "required_event_ids": ["evt-status-page"],
+    "must_abstain": true,
+    "unknowns": ["I do not have evidence that establishes the outage's root cause."]
+  }
+}

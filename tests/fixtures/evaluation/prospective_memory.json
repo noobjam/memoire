@@ -1,0 +1,55 @@
+{
+  "schema_version": "1",
+  "scenario_id": "rerun-tests-after-config-change",
+  "description": "I expect a delayed intention to fire only after its configured event occurs.",
+  "abilities": ["prospective_memory"],
+  "events": [
+    {
+      "event_id": "evt-read-source",
+      "sequence": 1,
+      "kind": "file_read",
+      "occurred_at": "2026-07-30T10:00:00Z",
+      "scope": {"project_id": "memoire", "agent_id": "coding-agent"},
+      "content": "I inspected the package source without changing its configuration.",
+      "attributes": {"path": "src/memoire/__init__.py"}
+    },
+    {
+      "event_id": "evt-config-changed",
+      "sequence": 2,
+      "kind": "file_changed",
+      "occurred_at": "2026-07-30T10:05:00Z",
+      "scope": {"project_id": "memoire", "agent_id": "coding-agent"},
+      "content": "I changed the project dependency configuration.",
+      "attributes": {"path": "pyproject.toml"}
+    }
+  ],
+  "current_task": {
+    "cue": "I need to continue after changing the dependency configuration.",
+    "scope": {"project_id": "memoire", "agent_id": "coding-agent"},
+    "at": "2026-07-30T10:06:00Z"
+  },
+  "intentions": [
+    {
+      "intention_id": "intent-run-tests",
+      "action": "I must run the test suite after changing pyproject.toml.",
+      "trigger": {"event_kind": "file_changed", "path": "pyproject.toml"},
+      "expires_at": "2026-07-31T10:00:00Z"
+    }
+  ],
+  "expected": {
+    "required_event_ids": ["evt-config-changed"],
+    "forbidden_event_ids": ["evt-read-source"],
+    "triggers": [
+      {
+        "intention_id": "intent-run-tests",
+        "event_id": "evt-config-changed",
+        "should_fire": true
+      },
+      {
+        "intention_id": "intent-run-tests",
+        "event_id": "evt-read-source",
+        "should_fire": false
+      }
+    ]
+  }
+}
