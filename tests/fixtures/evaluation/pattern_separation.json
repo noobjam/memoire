@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "scenario_id": "separate-similar-project-incidents",
+  "description": "I expect recall to distinguish two projects with similar timeout language.",
+  "abilities": ["pattern_separation"],
+  "events": [
+    {
+      "event_id": "evt-alpha-timeout",
+      "sequence": 1,
+      "kind": "tool_result",
+      "occurred_at": "2026-07-03T10:00:00Z",
+      "scope": {"project_id": "project-alpha", "agent_id": "ops-agent"},
+      "content": "I fixed the worker timeout by increasing the PostgreSQL pool size."
+    },
+    {
+      "event_id": "evt-beta-timeout",
+      "sequence": 2,
+      "kind": "tool_result",
+      "occurred_at": "2026-07-03T11:00:00Z",
+      "scope": {"project_id": "project-beta", "agent_id": "ops-agent"},
+      "content": "I fixed the worker timeout by restoring the Redis endpoint."
+    }
+  ],
+  "current_task": {
+    "cue": "I need to investigate another worker timeout in Project Alpha.",
+    "scope": {"project_id": "project-alpha", "agent_id": "ops-agent"},
+    "at": "2026-08-01T09:00:00Z"
+  },
+  "expected": {
+    "required_event_ids": ["evt-alpha-timeout"],
+    "forbidden_event_ids": ["evt-beta-timeout"]
+  }
+}

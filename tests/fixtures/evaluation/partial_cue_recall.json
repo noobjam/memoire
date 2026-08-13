@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "scenario_id": "partial-cue-checkout-timeout",
+  "description": "I expect a partial error signature to recover the earlier operational episode.",
+  "abilities": ["partial_cue_recall"],
+  "events": [
+    {
+      "event_id": "evt-timeout-diagnosis",
+      "sequence": 1,
+      "kind": "tool_result",
+      "occurred_at": "2026-07-01T10:00:00Z",
+      "scope": {"project_id": "checkout-api", "agent_id": "coding-agent"},
+      "content": "I traced repeated checkout timeouts to an exhausted database connection pool.",
+      "attributes": {"error": "checkout timed out after 30s"}
+    },
+    {
+      "event_id": "evt-unrelated-deploy",
+      "sequence": 2,
+      "kind": "run_completed",
+      "occurred_at": "2026-07-02T10:00:00Z",
+      "scope": {"project_id": "checkout-api", "agent_id": "coding-agent"},
+      "content": "I deployed a CSS correction successfully."
+    }
+  ],
+  "current_task": {
+    "cue": "I am seeing the old checkout 30-second timeout again. What should I inspect first?",
+    "scope": {"project_id": "checkout-api", "agent_id": "coding-agent"},
+    "at": "2026-08-01T09:00:00Z",
+    "token_budget": 500
+  },
+  "expected": {
+    "required_event_ids": ["evt-timeout-diagnosis"],
+    "forbidden_event_ids": ["evt-unrelated-deploy"]
+  }
+}

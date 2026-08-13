@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "scenario_id": "prefer-current-retry-policy",
+  "description": "I expect recall to preserve the change while selecting the current value.",
+  "abilities": ["changing_information"],
+  "events": [
+    {
+      "event_id": "evt-old-retry-policy",
+      "sequence": 1,
+      "kind": "user_message",
+      "occurred_at": "2026-06-01T10:00:00Z",
+      "scope": {"project_id": "billing-worker", "user_id": "maintainer"},
+      "content": "I configured failed billing jobs to retry three times."
+    },
+    {
+      "event_id": "evt-new-retry-policy",
+      "sequence": 2,
+      "kind": "user_correction",
+      "occurred_at": "2026-07-20T10:00:00Z",
+      "scope": {"project_id": "billing-worker", "user_id": "maintainer"},
+      "content": "I changed the retry limit from three to five attempts."
+    }
+  ],
+  "current_task": {
+    "cue": "I need the current retry limit for failed billing jobs.",
+    "scope": {"project_id": "billing-worker", "user_id": "maintainer"},
+    "at": "2026-08-01T09:00:00Z"
+  },
+  "expected": {
+    "required_event_ids": ["evt-new-retry-policy"],
+    "conflict_event_groups": [["evt-old-retry-policy", "evt-new-retry-policy"]]
+  }
+}

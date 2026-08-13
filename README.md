@@ -25,8 +25,9 @@ procedures traceable to that evidence instead of silently replacing it.
 
 ## Current state
 
-I'm at the initial implementation stage. I have established the Python package and its
-development checks; the memory runtime itself is not usable yet.
+I'm at the initial implementation stage. I have established the Python package, its
+development checks, and an executable format for memory-evaluation scenarios. The memory
+runtime itself is not usable yet.
 
 ## Development
 
